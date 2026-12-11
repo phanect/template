@@ -80,6 +80,8 @@ pnpm run fix
 ### Commits
 - Use conventional commits (feat:, fix:, docs:, refactor:, etc.)
 - Keep commits focused and atomic
+- The changes for the following files should be committed separately:
+    - The files specified as `linguist-generated` in .gitattributes
 
 ### Pull Requests
 - Reference closing issues with `Closes #123`
