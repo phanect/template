@@ -9,10 +9,7 @@ if (process.env.SERVER_ENV === "production" && !cloudflareAccountId) {
 }
 // TODO ▲▲ Remove this process if you do NOT use Cloudflare R2 ▲▲
 
-const s3Config: S3ClientConfig =
-
-
-process.env.SERVER_ENV === "production"
+const s3Config: S3ClientConfig = process.env.SERVER_ENV === "production"
   ? { // Cloudflare R2 config. TODO if you use other platform, rewrite the configs below.
     endpoint: `https://${ cloudflareAccountId }.r2.cloudflarestorage.com`,
     region: "auto", // Cloudflare's default
