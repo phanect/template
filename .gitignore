@@ -115,5 +115,3 @@ vite.config.ts.timestamp-*
 #
 .claude/**/*.local.json
 .claude/skills/
-
-.agents/skills/prisma-*
