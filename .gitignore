@@ -114,6 +114,7 @@ vite.config.ts.timestamp-*
 # AI
 #
 .claude/**/*.local.json
-.claude/skills/
 
-.agents/skills/prisma-*
+# symlink to .agents/skills/
+.claude/skills/
+.vibe/skills/

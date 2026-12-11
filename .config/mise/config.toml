@@ -3,10 +3,11 @@
 [tools]
 node = "26"
 pnpm = "12"
+nushell = "latest"
 gh = "latest"
 
 [hooks]
-postinstall = "gh extension install github/gh-actions-lock"
+postinstall = "gh extension install --force github/gh-actions-lock"
 
 [env]
 _.file = "{{config_root}}/.env"

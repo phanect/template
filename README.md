@@ -21,7 +21,7 @@ Then run the following commands:
 cd /path/to/%projectname%
 cp ./.env.example ./.env
 mise install
-mise dev
+pnpm dev
 ```
 
 Now the application should be served via http://localhost:3000.
