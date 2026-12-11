@@ -8,3 +8,13 @@ engineStrict: true
 
 minimumReleaseAge: 4320 # 72 hours
 minimumReleaseAgeExcludePrune: true
+
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills
+    - .vibe/skills
+
+permissions:
+  dotenv:
+    skills: [dotenv, dotenvx]
