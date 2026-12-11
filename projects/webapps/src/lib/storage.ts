@@ -13,13 +13,13 @@ const s3Config: S3ClientConfig = process.env.SERVER_ENV === "production"
   ? { // Cloudflare R2 config. TODO if you use other platform, rewrite the configs below.
     endpoint: `https://${ cloudflareAccountId }.r2.cloudflarestorage.com`,
     region: "auto", // Cloudflare's default
-  } : { // Local Min.io server
+  } : { // Local RustFS server
     endpoint: "http://localhost:9000",
-    forcePathStyle: true, // Required for Min.io
-    region: "us-east-1", // Min.io's default
+    forcePathStyle: true, // Maybe required for RustFS
+    region: "us-east-1", // RustFS' default
     credentials: {
-      accessKeyId: "%productname%", // Same as MINIO_ROOT_USER configured in compose.yaml
-      secretAccessKey: "%productname%", // Same as MINIO_ROOT_PASSWORD configured in compose.yaml
+      accessKeyId: "%productname%", // Same as RUSTFS_ACCESS_KEY configured in compose.yaml
+      secretAccessKey: "%productname%", // Same as RUSTFS_SECRET_KEY configured in compose.yaml
     },
   };
 
