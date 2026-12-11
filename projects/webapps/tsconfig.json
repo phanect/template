@@ -9,10 +9,10 @@
       "dom"
     ],
     "types": [
-      // TODO add for Cloudflare Workers projects
-      "@cloudflare/workers-types",
       // TODO add for projects using Vite
-      "vite/client"
+      "vite/client",
+      // TODO add for Cloudflare Workers projects
+      "./worker-configuration.d.ts"
     ],
     // add for Hono projects
     "jsxImportSource": "hono/jsx"
