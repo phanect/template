@@ -2,7 +2,9 @@
 
 This file provides guidance for AI agents (Claude, Vibe Code, etc.) working in this repository.
 
-## Repository Overview
+## Context
+
+### Repository Overview
 
 A **TypeScript/JavaScript template repository** for modern web applications and libraries.
 
@@ -12,16 +14,16 @@ A **TypeScript/JavaScript template repository** for modern web applications and 
 - **Package Manager**: pnpm
 - **Container Runtime**: Podman (preferred) or Docker
 
-## Development Environment
+### Local Development Environment
 
-### Prerequisites
+#### Prerequisites
 
 Ensure these are installed before development:
 - [mise](https://mise.jdx.dev) - for Node.js/pnpm version management
 - [Podman](https://podman.io) or Docker - container runtime
 - Git
 
-### Setup
+#### Setup
 
 ```bash
 # Clone and enter repository
@@ -34,13 +36,13 @@ cp .env.example .env
 mise install
 
 # Start development server
-mise dev
+pnpm run dev
 ```
 
 The application serves at http://localhost:3000.
-RustFS dashboard (if used) is at http://localhost:9001.
+RustFS dashboard runs at http://localhost:9001.
 
-## Common Commands
+### Developer Commands
 
 | Command | Description |
 |---------|-------------|
@@ -48,56 +50,12 @@ RustFS dashboard (if used) is at http://localhost:9001.
 | `pnpm run dev` | Start development server |
 | `pnpm run build` | Build for production |
 | `pnpm run test` | Run tests |
-| `pnpm run lint` | Run all linters (ESLint, TypeScript, stylelint) |
+| `pnpm run lint` | Run TypeScript type check and the linters |
 | `pnpm run fix` | Auto-fix lint issues |
 | `pnpm run clean` | Clean build artifacts and containers |
 | `pnpm run refresh` | Full refresh: clean, upgrade dependencies, reinstall |
 
-## Code Quality
-
-### Linting
-
-This repository uses multiple linters:
-- **ESLint** - JavaScript/TypeScript linting
-- **TypeScript** - Type checking (`tsc --noEmit`)
-- **stylelint** - CSS/SCSS linting
-
-Run all linters:
-```bash
-pnpm run lint
-```
-
-Auto-fix issues:
-```bash
-pnpm run fix
-```
-
-## Git Conventions
-
-### Branches
-- `main` - Default branch (protected)
-
-### Commits
-- Use conventional commits (feat:, fix:, docs:, refactor:, etc.)
-- Keep commits focused and atomic
-
-### Pull Requests
-- Reference closing issues with `Closes #123`
-
-## Agent-Specific Guidelines
-
-1. **Use pnpm for all package operations** - Never use npm or yarn directly
-
-2. **Respect mise configuration** - Use `mise` commands for Node.js/pnpm management
-
-3. **Run lint before committing** - Ensure `pnpm run lint` passes
-
-## Verification
-
-- Run tests with: `pnpm run test`
-- Run lint with: `pnpm run lint`
-
-## Container Management
+### Container Management
 
 This project uses Podman/Docker:
 
@@ -108,32 +66,39 @@ podman machine start
 # Start Podman containers
 podman compose up
 
-# Clean containers (via mise)
-mise run clean:containers
+# Clean containers
+podman compose down --rmi local --volumes --remove-orphans
 ```
 
-## Best Practices
+### Troubleshooting
+- **"pnpm not found"** - Run `mise install` to ensure pnpm is installed via mise.
+- **"Node.js version mismatch"** - Check `engines.node` in package.json and use mise to install correct version.
+- **"Podman daemon not running"** - Start with `podman machine start`.
+- **"Lint errors"** - Run `pnpm run fix` to auto-fix, or manually fix remaining issues.
 
-1. **Small, focused changes** - Make minimal, correct changes
-2. **Follow existing patterns** - Match repository style and architecture
-3. **Type safety** - Add proper TypeScript types
-4. **Test coverage** - Add tests for new functionality
-5. **Documentation** - Update docs when adding features
-6. **No comments** - Avoid code comments (per repo convention)
-7. **No new dependencies** - Don't add dependencies unless necessary
-8. **Verify changes** - Run relevant tests and lint before delivery
+## Instructions
 
-## Troubleshooting
+### General
 
-### Common Issues
+- **Respect mise configuration** - Use `mise` commands for Node.js/pnpm management
+- Before you push your code to the remote repository, verify the code with `pnpm run test` and `pnpm run lint`
 
-**"pnpm not found"** - Run `mise install` to ensure pnpm is installed via mise.
+### Coding
 
-**"Node.js version mismatch"** - Check `engines.node` in package.json and use mise to install correct version.
+- Add unit tests for new functionality.
+- Add Playwright E2E test for new pages and end-user features
 
-**"Podman daemon not running"** - Start with `podman machine start`.
+### Git & GitHub
 
-**"Lint errors"** - Run `pnpm run fix` to auto-fix, or manually fix remaining issues.
+- Keep commits focused and atomic
+- The changes for the following files should be committed separately:
+    - The files specified as `linguist-generated` in .gitattributes
+    - `**/AGENTS.md` and other AI prompt files/settings
+
+### Documentation & Comments
+
+- Correct or delete stale information in README.md, AGENTS.md, comments, and other documents
+- Do not keep the old version information in the documents
 
 ## Resources
 
