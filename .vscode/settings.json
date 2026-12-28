@@ -6,7 +6,7 @@
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
 
-  // Disable default editor formatters
+  // Disable default editor formatters on Theia
   "typescript.format.enable": false,
   "javascript.format.enable": false,
   "json.format.enable": false,
