@@ -1,4 +1,5 @@
 * text=auto eol=lf
 
+**/mise.lock linguist-generated
 pnpm-lock.yaml linguist-generated
 .github/workflows/actions.lock linguist-generated

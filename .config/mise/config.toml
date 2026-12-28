@@ -14,3 +14,4 @@ _.file = "{{config_root}}/.env"
 
 [settings]
 jobs = 8
+lockfile = true
