@@ -19,9 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Remove Podman which does not work well on GitHub Actions
-        run: sudo apt remove -y podman
-
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.0
         with:
@@ -53,9 +50,6 @@ jobs:
       # Override Node.js version over mise.toml
       MISE_NODE_VERSION: ${{ matrix.node-version }}
     steps:
-      - name: Remove Podman which does not work well on GitHub Actions
-        run: sudo apt remove -y podman
-
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.0
         with:
@@ -77,9 +71,6 @@ jobs:
       pull-requests: write
     # ▲▲ TODO Only required for Cloudflare Workers ▲▲
     steps:
-      - name: Remove Podman which does not work well on GitHub Actions
-        run: sudo apt remove -y podman
-
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.0
         with:
@@ -111,5 +102,5 @@ jobs:
       # ▼▼ TODO Add this section if the project is an npm package ▼▼
       - name: Set npm auth token
         run: echo "//registry.npmjs.org/:_authToken=${{secrets.NPM_AUTH_TOKEN}}" > ~/.npmrc
-      - run: mise publish
+      - run: npm publish
       # ▲▲ TODO Add this section if the project is an npm package ▲▲

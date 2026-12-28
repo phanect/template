@@ -1,12 +1,12 @@
 {
-  "javascript.preferences.importModuleSpecifierEnding": "js",
-  "javascript.preferences.quoteStyle": "double",
-  "typescript.preferences.preferTypeOnlyAutoImports": true,
+  "js/ts.preferences.importModuleSpecifierEnding": "js",
+  "js/ts.preferences.quoteStyle": "double",
+  "js/ts.preferences.preferTypeOnlyAutoImports": true,
 
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
 
-  // Disable default editor formatters
+  // Disable default editor formatters on Theia
   "typescript.format.enable": false,
   "javascript.format.enable": false,
   "json.format.enable": false,
