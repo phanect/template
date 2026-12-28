@@ -111,5 +111,5 @@ jobs:
       # ▼▼ TODO Add this section if the project is an npm package ▼▼
       - name: Set npm auth token
         run: echo "//registry.npmjs.org/:_authToken=${{secrets.NPM_AUTH_TOKEN}}" > ~/.npmrc
-      - run: mise publish
+      - run: npm publish
       # ▲▲ TODO Add this section if the project is an npm package ▲▲
