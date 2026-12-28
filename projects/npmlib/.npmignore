@@ -1,3 +1,5 @@
+/.claude/
+/.config/
 /.github/
 /.vscode/
 src/
@@ -5,9 +7,17 @@ test/
 tests/
 *.config.js
 *.config.mjs
+*.config.mts
 *.config.ts
 *.tgz
 .editorconfig
 .gitattributes
 .gitignore
+.mcp.json
+AGENTS.md
+compose.yaml
+mise.lock
+mise.toml
+pnpm-workspace.yaml
+skills-lock.json
 tsconfig.json
